@@ -18,7 +18,7 @@ Copy `.env.example` to `.env` and adjust as needed:
 
 ```
 MCP_HOST=0.0.0.0
-MCP_PORT=8080
+MCP_PORT=9001
 ```
 
 ## Run
@@ -61,4 +61,3 @@ kill $(cat mcp-hub.pid)      # stop
 2. Mount it in `main.py`: `mcp.mount(router, namespace="<domain>")`
 
 Prompts are namespaced as `<namespace>_<prompt_name>` (e.g. `dev_python_uv`).
-Personal MCP server hub — extensible context and conventions for AI coding tools
