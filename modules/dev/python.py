@@ -3,9 +3,7 @@ from fastmcp import FastMCP
 router = FastMCP(name="dev-python")
 
 
-@router.prompt
-def python_uv() -> str:
-    """Python project setup and conventions using uv as the package manager."""
+def _python_uv_content() -> str:
     return """\
 # Python/uv Conventions
 
@@ -62,3 +60,15 @@ uv run mypy src/             # type-check
 uv run pytest                # tests
 ```
 """
+
+
+@router.prompt
+def python_uv() -> str:
+    """Python project setup and conventions using uv as the package manager."""
+    return _python_uv_content()
+
+
+@router.tool
+def get_python_uv_conventions() -> str:
+    """Return Python/uv project conventions and best practices."""
+    return _python_uv_content()
