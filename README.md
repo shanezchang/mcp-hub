@@ -12,11 +12,19 @@ modules/
 
 Each domain is a subfolder under `modules/`. Each file exposes a `router` (a `FastMCP` instance) that gets mounted in `main.py`.
 
+## Configuration
+
+Copy `.env.example` to `.env` and adjust as needed:
+
+```
+MCP_HOST=0.0.0.0
+MCP_PORT=8080
+```
+
 ## Run
 
 ```bash
 uv run main.py
-# Listening at http://0.0.0.0:8080/mcp
 ```
 
 ## Connect
@@ -24,7 +32,28 @@ uv run main.py
 Add as an MCP server in your AI tool using:
 
 - **Transport:** Streamable HTTP
-- **URL:** `http://localhost:8080/mcp`
+- **URL:** `http://<host>:<port>/mcp`
+
+## Deploy on Linux
+
+**Option 1 — screen (recommended):** lets you detach and reattach to the session anytime.
+
+```bash
+screen -S mcp-hub
+uv run main.py
+# Ctrl+A then D to detach
+
+# Reattach later:
+screen -r mcp-hub
+```
+
+**Option 2 — nohup:** fire-and-forget, no reattach.
+
+```bash
+nohup uv run main.py > mcp-hub.log 2>&1 &
+echo $! > mcp-hub.pid        # save PID to stop it later
+kill $(cat mcp-hub.pid)      # stop
+```
 
 ## Add a new module
 
