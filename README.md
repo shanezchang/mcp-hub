@@ -27,6 +27,24 @@ MCP_PORT=9001
 uv run main.py
 ```
 
+## Local Verification
+
+Use FastMCP CLI to verify the server without starting it:
+
+```bash
+# List all registered tools
+uv run fastmcp list main.py
+
+# List tools + prompts
+uv run fastmcp list main.py --prompts
+
+# Inspect server details (JSON report)
+uv run fastmcp inspect main.py
+
+# Launch MCP Inspector (interactive browser UI for testing tools/prompts)
+uv run fastmcp dev inspector main.py
+```
+
 ## Connect
 
 Add as an MCP server in your AI tool using:

@@ -59,6 +59,35 @@ uv run ruff format .         # format
 uv run mypy src/             # type-check
 uv run pytest                # tests
 ```
+
+### One-liner: Format + Lint Auto-fix
+After editing code, run this combined command to auto-format and auto-fix lint issues:
+```
+uv run ruff format . && uv run ruff check --fix
+```
+- `ruff format .`    — applies consistent code style (quotes, trailing commas, line length, etc.)
+- `ruff check --fix` — detects lint issues and auto-fixes what it can (unused imports, etc.)
+
+**Best practice:** always run this command after editing Python files and before committing.
+
+## `uv run` Script Mode vs Module Mode
+
+There are two ways to execute Python code with uv:
+
+| | `uv run a/b.py` (script) | `uv run -m a.b` (module) |
+|---|---|---|
+| `sys.path[0]` | directory of the script (`a/`) | current working directory |
+| `__package__` | `None` | `"a"` |
+| relative imports | **fail** (`ImportError`) | **work** correctly |
+
+### When to use which
+- **`uv run a/b.py`** — standalone scripts that do NOT use relative imports.
+- **`uv run -m a.b`** — code that lives inside a package and uses relative imports
+  (e.g. `from . import c`, `from .utils import helper`).
+
+### Rule of thumb
+If the file contains any relative import (`from .xxx import ...`), always use
+`uv run -m <dotted.module.path>` instead of `uv run <file/path.py>`.
 """
 
 
