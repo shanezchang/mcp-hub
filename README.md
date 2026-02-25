@@ -69,8 +69,9 @@ screen -r mcp-hub
 
 ```bash
 nohup uv run main.py > mcp-hub.log 2>&1 &
-echo $! > mcp-hub.pid        # save PID to stop it later
-kill $(cat mcp-hub.pid)      # stop
+
+# stop later
+pkill -f "mcp-hub"
 ```
 
 ## Add a new module

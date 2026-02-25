@@ -1,4 +1,5 @@
 from fastmcp import FastMCP
+from loguru import logger
 
 router = FastMCP(name="dev-python")
 
@@ -100,4 +101,5 @@ def python_uv() -> str:
 @router.tool
 def get_python_uv_conventions() -> str:
     """Return Python/uv project conventions and best practices."""
+    logger.debug("Tool called: get_python_uv_conventions")
     return _python_uv_content()
